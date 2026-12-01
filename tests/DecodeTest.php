@@ -41,8 +41,12 @@ it('declares its limits, its orders and its exception', function () {
         ->and([IMGDEC_CORRUPT, IMGDEC_UNSUPPORTED, IMGDEC_TOO_LARGE])->toBe([1, 2, 3])
         ->and([IMGDEC_RGBA, IMGDEC_BGRA])->toBe([0, 1])
         ->and(is_subclass_of(ImgdecException::class, Exception::class))->toBeTrue()
-        ->and(phpversion('imgdec'))->toBe('0.11.1')
+        ->and(phpversion('imgdec'))->toBe('0.11.2')
         ->and(defined('IMGDEC_PROBES'))->toBeTrue();
+});
+
+it('conflicts with ext-lustrous, which carries the same API', function (): void {
+    expect((new ReflectionExtension('imgdec'))->getDependencies())->toBe(['lustrous' => 'Conflicts']);
 });
 
 it('writes a PNG at the address in both channel orders, and leaves a wider stride\'s padding untouched', function () {

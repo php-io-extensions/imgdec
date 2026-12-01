@@ -307,8 +307,16 @@ PHP_MINFO_FUNCTION(imgdec)
 	php_info_print_table_end();
 }
 
+/* ext-lustrous carries this same API: never both in one PHP */
+static const zend_module_dep imgdec_deps[] = {
+	ZEND_MOD_CONFLICTS("lustrous")
+	ZEND_MOD_END
+};
+
 zend_module_entry imgdec_module_entry = {
-	STANDARD_MODULE_HEADER,
+	STANDARD_MODULE_HEADER_EX,
+	NULL,
+	imgdec_deps,
 	"imgdec",
 	ext_functions,
 	PHP_MINIT(imgdec),
